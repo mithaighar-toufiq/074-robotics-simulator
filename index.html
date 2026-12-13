@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#074 Robotics Simulator — Intermediate</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Robotics simulator logo"><rect x="16" y="20" width="32" height="26" rx="5" fill="none" stroke="#7fd4ff" stroke-width="3"/><circle cx="26" cy="32" r="3.5" fill="#ffd23f"/><circle cx="38" cy="32" r="3.5" fill="#ffd23f"/><path d="M32 20V10M32 10h8" stroke="#7fd4ff" stroke-width="3"/><circle cx="42" cy="10" r="3" fill="#ffd23f"/><path d="M22 52h20" stroke="#7fd4ff" stroke-width="4"/></svg>
+<div><div class="kicker">#074 · Intermediate</div><h1>Robotics Simulator</h1><div>Program the robot, mind the obstacles, reach the goal. Simulation only — no real hardware.</div></div></header>
+<main><div class="grid">
+<section class="panel"><h2>Arena</h2>
+<label for="levelSel">Level</label>
+<select id="levelSel"><option value="0">Level 1 — Open floor</option><option value="1">Level 2 — Wall with a gap</option><option value="2">Level 3 — Maze corners</option></select>
+<canvas id="board" width="720" height="540" style="margin-top:12px"></canvas>
+<p class="status" id="status" role="status"></p>
+<div class="sensors">
+<div class="sensor">Front distance sensor<b id="sensorFront">—</b></div>
+<div class="sensor">Heading<b id="sensorHeading">—</b></div>
+<div class="sensor">Position (x, y)<b id="sensorPos">—</b></div>
+<div class="sensor">Battery<b id="sensorBatt">100%</b><div class="batt"><div id="battBar" style="width:100%"></div></div></div>
+</div></section>
+<section class="panel"><h2>Program the robot</h2>
+<p>Add commands, then Run. Forward moves one cell; hitting a wall or obstacle stops the run.</p>
+<button data-cmd="F"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" style="vertical-align:-1px"><path d="M6 11V2M2.5 5.5L6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Forward</button><button data-cmd="L"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true" style="vertical-align:-1px"><path d="M12.5 7a5.5 5.5 0 1 1-1.6-3.9M12.8 1v3.4H9.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="scale(-1,1) translate(-14,0)"/></svg> Turn left</button><button data-cmd="R"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true" style="vertical-align:-1px"><path d="M12.5 7a5.5 5.5 0 1 1-1.6-3.9M12.8 1v3.4H9.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Turn right</button><button data-cmd="W">Wait</button>
+<div id="programList" style="margin:12px 0"><span class="empty">Program is empty. Add commands above.</span></div>
+<label for="programText">…or type a program (F L R W, spaces or commas)</label>
+<textarea id="programText" placeholder="F F R F F L F"></textarea>
+<button id="loadText" class="alt">Load typed program</button>
+<div class="err" id="error" role="alert"></div>
+<p><button id="runBtn"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" style="vertical-align:-1px"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg> Run program</button><button id="stepBtn" class="alt">Step once</button>
+<button id="resetBtn" class="alt">Reset robot</button><button id="clearBtn" class="alt">Clear program</button></p>
+<p id="progress"></p>
+<h2 style="margin-top:20px">How sensors work here</h2>
+<p>The front sensor counts free cells straight ahead until a wall or obstacle. Battery drains 2% per move, 1% per turn/wait — an empty battery stops the robot. These are simple simulated rules, not real hardware behaviour.</p>
+</section></div></main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script></body></html>
